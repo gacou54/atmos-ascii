@@ -10,8 +10,8 @@ import signal
 import sys
 import time
 
-from .render import Renderer
-from .scenes import SCENES, Scene
+from .render import Player, Renderer
+from .scenes import SCENES
 from .sound import Sound, find_player, sound_cache_path, synth_to_file
 from .util import DEFAULT_FPS, LOOP
 
@@ -64,7 +64,7 @@ def run(args) -> int:
     out.flush()
     tty.setcbreak(fd)
 
-    scene, cache, t, n = None, {}, 0, 0
+    scene, t, n = None, 0, 0
     rebuild = True
     hint_until = time.monotonic() + 3.5
     note = None               # transient message replacing the key hint
@@ -115,23 +115,13 @@ def run(args) -> int:
                     scene = None
                 else:
                     scene = SCENES[idx](cols, rows)
-                    cache, t = {}, 0
+                    player, t = Player(renderer, scene), 0
             if scene is not None:
-                if t not in cache:
-                    cv = scene.frame(t)
-                    has_overlay = type(scene).overlay is not Scene.overlay
-                    cache[t] = (renderer.render(cv), cv.bg if has_overlay else None)
-                frame, bgs = cache[t]
-                buf = [frame]
-                for x, y, c, fg in scene.overlay(n):
-                    buf.append(f"\x1b[{y + 1};{x + 1}H{renderer.bg(bgs[y][x])}{renderer.fg(fg)}{c}")
+                hint = None
                 if time.monotonic() < hint_until:
-                    msg = f" {note} " if note else \
+                    hint = f" {note} " if note else \
                         f" {scene.name}  \u2190/\u2192 switch \u00b7 s sound \u00b7 q quit "
-                    x = max(1, scene.w - len(msg))
-                    buf.append(f"\x1b[{scene.h};{x}H\x1b[0m\x1b[38;5;245m{msg}")
-                buf.append("\x1b[0m")
-                out.write("".join(buf))
+                out.write(player.draw(t, n, hint))
                 out.flush()
                 t = (t + 1) % scene.loop
                 n += 1

@@ -74,7 +74,7 @@ Over SSH the sound plays on the remote machine, not yours.
 ```
 atmos/
   cli.py          the terminal loop: keys, resizing, frame timing, options
-  render.py       canvas -> ANSI escape sequences
+  render.py       canvas -> ANSI escape sequences, sending only the cells that change
   canvas.py       the character / colour grid scenes draw on
   paint.py        painterly helpers: glows, ridges, layers, trees, stars, reflections
   dsp.py          sound building blocks: noise colours, filters, textures
