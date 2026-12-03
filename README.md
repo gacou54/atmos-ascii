@@ -13,6 +13,8 @@ Scenes (each is a seamless loop: 4 seconds, or longer where something drifts slo
 4. **sunset**: a castle on a sea cliff, the sun on the waves, flocks of birds passing in V
 5. **milkyway**: the milky way over a still lake ringed by mountains, glowing mushrooms,
    the occasional shooting star
+6. **meadow**: a goat shepherd leaning on his crook in a high alpine meadow, gusts of
+   wind rolling across the long grass, the goats grazing, a kid hopping about
 
 ## Run
 
@@ -38,7 +40,7 @@ No dependencies, just Python 3.8+ and a terminal (Linux / macOS).
 |------------------------|------------------|
 | `→` `n` `space`        | next scene       |
 | `←` `p`                | previous scene   |
-| `1` … `5`              | jump to a scene  |
+| `1` … `6`              | jump to a scene  |
 | `s`                    | sound on / off   |
 | `q` `Esc` `Ctrl-C`     | quit             |
 
@@ -60,7 +62,8 @@ streams it to your system's audio through the first player it finds: `pw-play`
 (PipeWire), `paplay` (PulseAudio), `aplay` (ALSA), `play` (SoX) or `ffplay`.
 
 Each scene has its own ambience: rushing water, a crackling fire in a breeze with a distant owl,
-a babbling river, waves on the shore, crickets and a night breeze. They are synthesised
+a babbling river, waves on the shore, crickets and a night breeze, wind in the grass with
+goat bells and a skylark. They are synthesised
 in Python (no audio files, no dependencies) the first time sound is turned on, cached in
 `~/.cache/atmos/`, and crossfade when you switch scenes.
 

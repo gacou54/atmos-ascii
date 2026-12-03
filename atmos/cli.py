@@ -177,7 +177,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(
         prog="atmos",
         description="Cozy looping ASCII ambiences for your terminal.",
-        epilog="keys: \u2190/\u2192 or n/p switch scene, 1-5 jump, s sound on/off, q quit",
+        epilog="keys: \u2190/\u2192 or n/p switch scene, 1-6 jump, s sound on/off, q quit",
     )
     p.add_argument("scene", nargs="?", choices=[s.name for s in SCENES],
                    help="scene to start with (default: waterfall)")
