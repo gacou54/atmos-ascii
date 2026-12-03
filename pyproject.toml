@@ -1,0 +1,17 @@
+[project]
+name = "atmos-ascii"
+version = "0.1.0"
+description = "Cozy looping ASCII ambiences for your terminal: waterfall, campfire, river, sunset, milky way."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+atmos = "atmos.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["atmos"]
