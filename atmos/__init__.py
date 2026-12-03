@@ -7,7 +7,16 @@ Keys:  <- / -> (or p / n, space)  switch scene
        1-6                        jump to a scene
        s                          ambient sound on / off
        q / Esc / Ctrl-C           quit
+
+As a progress bar (a scene above, your output and the bar below):
+
+    from atmos import progress
+    for x in progress(items, desc="work"):
+        ...
 """
 
-
 __version__ = "0.1.0"
+
+from .bar import prange, progress  # noqa: E402
+
+__all__ = ["progress", "prange"]

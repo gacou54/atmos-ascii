@@ -34,6 +34,40 @@ atmos milkyway
 
 No dependencies, just Python 3.8+ and a terminal (Linux / macOS).
 
+## As a progress bar
+
+Wrap a loop like you would with tqdm: a scene plays on the terminal, the last lines your
+program printed show below it, and the bar sits at the bottom.
+
+```python
+from atmos import progress, prange
+
+for batch in progress(batches, desc="train", scene="campfire"):
+    loss = step(batch)
+    print(f"loss {loss:.3f}")          # shows in the strip under the scene
+
+with progress(total=size, desc="download", unit="B") as bar:   # or update by hand
+    for chunk in stream:
+        bar.update(len(chunk))
+        bar.set_postfix(file=name)
+
+for epoch in prange(10, desc="epochs"):                         # nested bars stack
+    for batch in progress(loader, desc="batches", leave=False):
+        ...
+```
+
+- Options: `total`, `desc`, `unit`, `leave` (print the final line, default on),
+  `scene` (default: a random one), `fps`, `log_lines` (height of the output strip, default 4,
+  0 for none), `truecolor`. Methods: `update(n)`, `set_description()`, `set_postfix()`, `close()`.
+- Everything written to the terminal (print, logging, warnings, subprocesses) is captured while
+  the scene is up and printed for real when the bar closes, followed by the bar's final line:
+  `train: 100%|██████████| 500/500 [02:13<00:00, 3.74it/s]`. Output redirected to a file
+  is left alone.
+- An exception or Ctrl-C restores the terminal before the traceback is shown.
+- Without a terminal (piped, in a notebook, in CI) nothing is drawn; only the final line is
+  printed to stderr.
+- The scene is fixed while the bar runs; keys are not read, so your code keeps stdin.
+
 ## Keys
 
 | key                    | action           |
@@ -74,6 +108,7 @@ Over SSH the sound plays on the remote machine, not yours.
 ```
 atmos/
   cli.py          the terminal loop: keys, resizing, frame timing, options
+  bar.py          the progress bar: a scene above, captured output and bars below
   render.py       canvas -> ANSI escape sequences, sending only the cells that change
   canvas.py       the character / colour grid scenes draw on
   paint.py        painterly helpers: glows, ridges, layers, trees, stars, reflections
